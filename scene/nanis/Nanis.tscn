@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bc3dq4o84y6ak"]
+
+[ext_resource type="Texture2D" uid="uid://tgp1jl5h1qui" path="res://scene/nanis/Nanis.png" id="1_p048p"]
+[ext_resource type="Script" uid="uid://mhl21dbyfsys" path="res://scene/nanis/nanis.gd" id="1_vy226"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vy226"]
+atlas = ExtResource("1_p048p")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2o1f"]
+atlas = ExtResource("1_p048p")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdpwe"]
+atlas = ExtResource("1_p048p")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iqtxt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vy226")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2o1f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vdpwe")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 12.0
+}]
+
+[node name="Nanis" type="Node2D" unique_id=1023892320]
+script = ExtResource("1_vy226")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=854035608]
+sprite_frames = SubResource("SpriteFrames_iqtxt")
+animation = &"running"
+frame_progress = 0.38112321
